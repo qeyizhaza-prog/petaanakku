@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PRD v1.0 — Peta Anakku</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --surface: #131e33;
+      --surface-soft: #1a2944;
+      --border: rgba(148, 163, 184, 0.22);
+      --text: #f1f5f9;
+      --muted: #cbd5e1;
+      --accent: #38bdf8;
+      --gold: #facc15;
+      --emerald: #34d399;
+      --purple: #a78bfa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", Roboto, system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 24px 16px 48px;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    .hero {
+      background: linear-gradient(135deg, #0f294a 0%, #1e1b4b 55%, #064e3b 100%);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 20px;
+      padding: 28px 26px;
+      margin-bottom: 20px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(250, 204, 21, 0.16);
+      color: var(--gold);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .btn-print {
+      background: rgba(56, 189, 248, 0.18);
+      color: #e0f2fe;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 10px;
+      padding: 7px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-print:hover { background: rgba(56, 189, 248, 0.32); }
+    h1 { font-size: 28px; font-weight: 800; color: #ffffff; margin-bottom: 6px; }
+    .tagline { color: #bae6fd; font-size: 15px; margin-bottom: 16px; }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+    }
+    .meta-card {
+      background: rgba(11, 18, 32, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+    .meta-card strong {
+      display: block;
+      color: var(--gold);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 2px;
+    }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+    }
+    h2 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--gold);
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    h3 { font-size: 14.5px; font-weight: 700; color: var(--accent); margin: 12px 0 6px; }
+    p { font-size: 14px; color: var(--muted); margin-bottom: 10px; }
+    ul, ol { padding-left: 20px; margin-bottom: 10px; }
+    li { font-size: 14px; color: var(--muted); margin-bottom: 6px; }
+    li strong { color: #ffffff; }
+    .callout {
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      border-left: 4px solid var(--emerald);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      font-size: 13.5px;
+      color: #d1fae5;
+    }
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin: 12px 0 14px;
+    }
+    .flow-step {
+      background: var(--surface-soft);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+    .flow-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #0b1220;
+      font-weight: 800;
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+    .flow-title { font-size: 13px; font-weight: 700; color: #ffffff; margin-bottom: 3px; }
+    .flow-desc { font-size: 12px; color: var(--muted); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      font-size: 13.5px;
+    }
+    th, td {
+      text-align: left;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th { background: var(--surface-soft); color: var(--gold); font-weight: 700; }
+    td { color: var(--muted); }
+    .pill {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: rgba(167, 139, 250, 0.16);
+      color: #ddd6fe;
+      border: 1px solid rgba(167, 139, 250, 0.4);
+      margin-right: 4px;
+      margin-bottom: 4px;
+    }
+    code {
+      background: rgba(15, 23, 42, 0.8);
+      color: #7dd3fc;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 12.5px;
+    }
+    .footer {
+      text-align: center;
+      color: #94a3b8;
+      font-size: 12.5px;
+      margin-top: 18px;
+    }
+    .footer strong { color: var(--gold); }
+
+    @media print {
+      body { background: #ffffff; color: #0f172a; padding: 0; }
+      .btn-print { display: none; }
+      .hero, section { background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1; box-shadow: none; }
+      h1, h2, h3, li strong, .flow-title { color: #0f172a; }
+      p, li, td, .tagline, .flow-desc { color: #334155; }
+      th { background: #f1f5f9; color: #0f172a; }
+      .callout { background: #ecfdf5; color: #065f46; border-color: #10b981; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-top">
+        <span class="badge">PRD v1.0 • WEB APP MOBILE-FIRST • PRIVACY-FIRST</span>
+        <button class="btn-print" onclick="window.print()">Cetak / Simpan PDF</button>
+      </div>
+      <h1>Peta Anakku</h1>
+      <p class="tagline">Kenali Karakter, Gaya Belajar &amp; Potensi Unik Anak Anda Lewat HP</p>
+      <div class="meta-grid">
+        <div class="meta-card"><strong>Identitas Brand</strong>Peta Anakku (10 Huruf • Master Number 11)</div>
+        <div class="meta-card"><strong>Metode Analisa</strong>5 Pilar Fusion (Wajah, Sidik Jari, Tgl Lahir, Nama Lengkap &amp; Panggilan) + Observasi</div>
+        <div class="meta-card"><strong>Arsitektur</strong>100% Client-Side (Privasi Foto Anak Terjaga)</div>
+        <div class="meta-card"><strong>Target Hosting</strong>Vercel / Cloudflare Pages / Shared Hosting cPanel</div>
+      </div>
+    </header>
+
+    <section>
+      <h2>1. Ringkasan Produk &amp; Tujuan</h2>
+      <p><strong>Peta Anakku</strong> adalah Web App berbasis browser HP yang membantu orang tua mengenali kecenderungan karakter, gaya belajar, dan potensi bakat anak secara cepat, visual, dan menyenangkan menggunakan pendekatan <strong>Multi-Method Fusion</strong>:</p>
+      <ul>
+        <li><strong>Pilar 1 — Bentuk Wajah:</strong> Deteksi geometri wajah secara lokal di HP menggunakan AI <em>Face Landmarker</em>.</li>
+        <li><strong>Pilar 2 — Scan Pola Sidik Jari / Dermatoglifi (Kamera Belakang HP):</strong> Scan <em>contactless fingerprint</em> ujung jari anak dilengkapi <strong>deteksi blur otomatis</strong>, <strong>panduan jarak &amp; cahaya real-time</strong>, serta tombol lampu flash untuk membaca pola dasar (<em>Arch, Loop, Whorl</em>).</li>
+        <li><strong>Pilar 3 — Tanggal Lahir:</strong> Perhitungan Numerologi <em>Life Path</em> sekaligus pemetaan fase usia tumbuh kembang anak.</li>
+        <li><strong>Pilar 4 — Nama Lengkap:</strong> Profil <em>Expression / Destiny</em> untuk melihat potensi besar dan arah bakat jangka panjang.</li>
+        <li><strong>Pilar 5 — Nama Panggilan:</strong> Profil <em>Daily Persona</em> keseharian + <strong>Harmony Score (%)</strong> keselarasan dengan nama lengkap &amp; tanggal lahir.</li>
+        <li><strong>Kalibrasi Cepat Orang Tua:</strong> 6 pertanyaan visual singkat (~1 menit) untuk memetakan gaya belajar dominan (Visual, Auditori, atau Kinestetik).</li>
+      </ul>
+      <div class="callout">
+        <strong>Keunggulan Privasi Utama:</strong> Foto wajah dan scan sidik jari anak diproses <strong>100% lokal di browser HP</strong> (WASM/WebGL). Tidak ada data biometrik yang diunggah atau disimpan di server — gambar langsung dibuang dari memori begitu pola selesai diekstrak.
+      </div>
+    </section>
+
+    <section>
+      <h2>2. Alur Pengguna (Mobile-First User Flow)</h2>
+      <div class="flow">
+        <div class="flow-step">
+          <div class="flow-num">1</div>
+          <div class="flow-title">Beranda &amp; Privasi</div>
+          <div class="flow-desc">Penjelasan 4 pilar &amp; badge privasi foto lokal</div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">2</div>
+          <div class="flow-title">Data Anak</div>
+          <div class="flow-desc">Nama lengkap, panggilan, tanggal lahir &amp; gender</div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">3</div>
+          <div class="flow-title">Foto Wajah &amp; Sidik Jari</div>
+          <div class="flow-desc">Scan wajah + scan pola jari (auto anti-blur &amp; panduan cahaya)</div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">4</div>
+          <div class="flow-title">Cek Cepat (1 Mnt)</div>
+          <div class="flow-desc">6 pilihan visual kebiasaan &amp; gaya belajar</div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">5</div>
+          <div class="flow-title">Hasil &amp; Download</div>
+          <div class="flow-desc">Radar 5 dimensi, panduan &amp; kartu PNG/PDF</div>
+        </div>
+      </div>
+
+      <h3>Detail Tiap Layar:</h3>
+      <ol>
+        <li><strong>Identitas Anak:</strong> Input Nama Lengkap, Nama Panggilan, Tanggal Lahir (otomatis menghitung tahap usia: <em>Balita 2–5 thn, SD Awal 6–9 thn, SD Akhir 10–12 thn, Remaja 13–17 thn</em>), dan Jenis Kelamin.</li>
+        <li><strong>Analisa Bentuk Wajah (MediaPipe Face Landmarker):</strong> Mendeteksi 468 titik wajah di browser HP untuk mengukur rasio lebar dahi, tulang pipi, rahang, dan panjang wajah → klasifikasi: <span class="pill">Oval</span> <span class="pill">Bulat</span> <span class="pill">Kotak</span> <span class="pill">Hati</span> <span class="pill">Persegi Panjang</span>. Tersedia opsi fallback pilih manual jika orang tua ingin melewati foto.</li>
+        <li><strong>Scan Pola Sidik Jari / Dermatoglifi (Kamera Belakang HP + Auto Quality Check):</strong>
+          <ul>
+            <li><strong>Deteksi Blur Otomatis (<em>Laplacian Variance</em>):</strong> Menganalisa ketajaman area ujung jari secara real-time di Canvas. Indikator warna live: <em>Merah (Buram — tahan jari &amp; atur jarak)</em> → <em>Kuning (Hampir Fokus)</em> → <em>Hijau (Tajam — Auto-Capture / Siap Jepret)</em>. Mencegah gambar blur masuk ke analisa.</li>
+            <li><strong>Panduan Jarak Ideal (8–12 cm):</strong> Overlay bingkai jari (<em>Finger Guide Frame</em>) di tengah layar + deteksi proporsi area jari agar tidak terlalu dekat (gagal fokus) atau terlalu jauh (alur jari anak tidak terbaca).</li>
+            <li><strong>Panduan Cahaya &amp; Kontrol Flash/Torch:</strong> Mengukur tingkat kecerahan frame (<em>Luminance</em>) secara real-time — memberi peringatan otomatis jika terlalu gelap (<code>&lt; 65 luma</code>) atau terlalu silau/pantulan (<code>&gt; 215 luma</code>), disertai tombol <strong>Lampu Flash/Torch</strong> untuk mempertegas kontras alur sidik jari anak.</li>
+            <li><strong>Klasifikasi Pola Dasar &amp; Fallback:</strong> Mengklasifikasikan pola dasar <span class="pill">Arch</span> <span class="pill">Loop</span> <span class="pill">Whorl</span> (dengan opsi pilih pola manual atau lewati jika kamera HP tidak mendukung fokus dekat).</li>
+          </ul>
+        </li>
+        <li><strong>Kalibrasi Cepat Orang Tua:</strong> 6 pertanyaan ringan bergambar untuk menentukan gaya belajar dominan (Visual, Auditori, Kinestetik) agar rekomendasi pola asuh sangat relevan.</li>
+        <li><strong>Halaman Hasil &amp; Kartu Laporan:</strong> Menampilkan Arketipe Utama &amp; Pendukung, <strong>Grafik Radar 5 Dimensi</strong>, rincian 4 pilar + Harmony Score, panduan praktis sesuai usia, serta tombol <strong>Download Kartu Profil (PNG) &amp; Laporan Lengkap (PDF)</strong>.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>3. Mesin Perhitungan (Deterministic Scoring Engine)</h2>
+      <p>Hasil analisa bersifat <strong>deterministik</strong> (input data yang sama selalu menghasilkan laporan yang sama, bukan acak) dan dipetakan ke <strong>5 Dimensi Potensi Utama</strong>: <em>Analitis &amp; Logika</em>, <em>Kreativitas &amp; Imajinasi</em>, <em>Kepemimpinan &amp; Aksi</em>, <em>Sosial &amp; Empati</em>, serta <em>Ketelitian &amp; Struktur</em>.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Pilar Analisa</th>
+            <th>Metode Perhitungan</th>
+            <th>Bobot ke 5 Dimensi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Bentuk Wajah</strong></td>
+            <td>Rasio 468 landmark wajah (MediaPipe) → 5 tipe bentuk wajah</td>
+            <td><strong>15%</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Pola Sidik Jari (Dermatoglifi)</strong></td>
+            <td>Scan kamera belakang (auto anti-blur + panduan jarak/cahaya) → <em>Arch / Loop / Whorl</em></td>
+            <td><strong>20%</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Tanggal Lahir</strong></td>
+            <td>Pythagorean <em>Life Path Number</em> (1–9, 11, 22, 33) + tahap usia</td>
+            <td><strong>20%</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Nama Lengkap</strong></td>
+            <td>Pythagorean <em>Expression Number</em> (seluruh huruf A–Z)</td>
+            <td><strong>15%</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Nama Panggilan</strong></td>
+            <td>Pythagorean <em>Daily Energy</em> + <em>Harmony Score</em> (0%–100%)</td>
+            <td><strong>15%</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Observasi Orang Tua</strong></td>
+            <td>6 pertanyaan kebiasaan &amp; gaya belajar (VAK)</td>
+            <td><strong>15%</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>4. Tech Stack &amp; Kesiapan Hosting</h2>
+      <ul>
+        <li><strong>Framework:</strong> <code>Vite + React + TypeScript</code> — menghasilkan static bundle (<code>dist/</code>) yang langsung bisa di-deploy ke <strong>Vercel</strong>, <strong>Cloudflare Pages</strong>, maupun <strong>Shared Hosting (cPanel <code>public_html</code>)</strong> tanpa perlu VPS.</li>
+        <li><strong>Styling:</strong> <code>Tailwind CSS</code> (desain mobile-first cerah, ramah keluarga).</li>
+        <li><strong>AI Deteksi Wajah &amp; Sidik Jari Lokal:</strong> <code>@mediapipe/tasks-vision</code> (<em>FaceLandmarker</em>) + modul Canvas/WebGL <code>fingerprintQualityEngine.ts</code> (deteksi blur <em>Laplacian Variance</em>, sensor <em>Luminance</em> cahaya, kontrol Flash/Torch, dan klasifikasi <em>Arch/Loop/Whorl</em>).</li>
+        <li><strong>Visualisasi &amp; Export:</strong> Custom SVG Radar Chart + <code>html2canvas</code> &amp; <code>jsPDF</code> untuk download kartu PNG/PDF langsung di HP.</li>
+        <li><strong>Penyimpanan Lokal:</strong> <code>localStorage</code> untuk riwayat analisa di HP orang tua (siap diintegrasikan ke Supabase di fase berikutnya jika butuh login/monetisasi).</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>5. Etika, Privasi &amp; Disclaimer Wajib</h2>
+      <ul>
+        <li><strong>Badge Privasi Transparan:</strong> <em>"Foto anak diproses 100% di HP Anda, tidak diunggah dan tidak disimpan di server mana pun."</em></li>
+        <li><strong>Disclaimer Edukatif:</strong> Ditampilkan di bagian bawah hasil &amp; PDF bahwa <em>Peta Anakku adalah alat bantu pengenalan potensi &amp; inspirasi stimulasi belajar anak, bukan diagnosis medis atau psikologis klinis.</em></li>
+        <li><strong>Bebas Merek Pihak Ketiga:</strong> Tidak menggunakan istilah/merek terdaftar pihak lain.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>6. Rencana Implementasi (MVP Phase 1)</h2>
+      <ol>
+        <li>Inisialisasi proyek <code>peta-anakku</code> (Vite + React + TypeScript + Tailwind CSS).</li>
+        <li>Implementasi <code>numerologyEngine.ts</code> (Tanggal Lahir, Nama Lengkap, Nama Panggilan, Harmony Score, Tahap Usia) &amp; <code>fusionEngine.ts</code> (5 Dimensi &amp; Arketipe).</li>
+        <li>Integrasi <code>faceShapeAnalyzer.ts</code> berbasis MediaPipe Face Landmarker di browser HP + fallback pilih manual.</li>
+        <li>Pembuatan 5 layar mobile-first, SVG Radar Chart, serta fitur Download Kartu Profil (PNG) &amp; Laporan (PDF).</li>
+        <li>Pengujian tampilan mobile (<code>390×844</code>) dan verifikasi build produksi (<code>npm run build</code>).</li>
+      </ol>
+    </section>
+
+    <div class="footer">
+      <strong>Peta Anakku</strong> • Product Requirements Document v1.0 (HTML Standalone)
+    </div>
+  </div>
+</body>
+</html>
