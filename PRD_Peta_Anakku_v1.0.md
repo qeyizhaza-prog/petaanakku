@@ -27,7 +27,7 @@ flowchart LR
     A["1. Beranda & Privasi"] --> B["2. Data Anak\n(Nama Lengkap, Panggilan, Tgl Lahir)"]
     B --> C["3. Foto Wajah Anak\n(Kamera HP / Galeri + Deteksi Bentuk Wajah)"]
     C --> D["4. Cek Cepat Orang Tua\n(6 Pilihan Visual 1 Menit)"]
-    D --> E["5. Hasil Peta Anakku\n(Radar 5 Dimensi + Panduan + Download PNG/PDF)"]
+    D --> E["5. Hasil Peta Anakku\n(Radar 5 Dimensi + Saran Skill & Profesi + Download PNG/PDF)"]
 ```
 
 1. **Layar 1 — Beranda:** Penjelasan singkat 4 pilar, badge privasi *"Foto diproses lokal di HP"*, dan tombol utama **Mulai Petakan Potensi Anak**.
@@ -69,7 +69,11 @@ flowchart LR
      * Gaya belajar paling efektif di rumah
      * Cara memuji & memotivasi anak
      * Rekomendasi hobi / kegiatan / ekstrakurikuler
-   * **Tombol Download Kartu Profil (PNG) & Laporan Lengkap (PDF)** dengan foto anak yang sudah di-crop rapi.
+   * **Saran Mengasah Skill & Arah Profesi (*Skill Roadmap & Career Pathway*):**
+     * **Prioritas Skill untuk Diasah:** 3–5 *core skills* (hard & soft skills) sesuai dimensi terkuat + 1–2 *balancing skills* dari dimensi terendah agar tumbuh kembang tetap seimbang.
+     * **Rekomendasi Latihan Bertahap Sesuai Usia:** Panduan stimulasi konkret berdasarkan fase usia (*Balita*, *SD Awal*, *SD Akhir*, *Remaja*) dan gaya belajar (VAK), termasuk **Tantangan 30 Hari di Rumah** (aktivitas mikro 15–30 menit/minggu).
+     * **Eksplorasi Arah Profesi (Top 5 + Profesi Hibrida):** Pemetaan klaster karier & contoh profesi masa depan yang selaras dengan kombinasi 2 dimensi terkuat anak, lengkap dengan alasan kecocokan (*"Kenapa cocok?"*) serta rekomendasi ekstrakurikuler / minat jurusan (untuk SD Akhir & Remaja).
+   * **Tombol Download Kartu Profil (PNG) & Laporan Lengkap (PDF)** dengan foto anak yang sudah di-crop rapi (termasuk ringkasan peta skill & arah profesi).
 
 ---
 
@@ -90,6 +94,31 @@ Agar hasil selalu **konsisten** (input yang sama selalu menghasilkan laporan yan
 
 ---
 
+## 3B. Fitur Saran Mengasah Skill & Arah Profesi (*Skill & Career Engine*)
+
+Modul `skillCareerEngine.ts` mengolah **Top 2 Dimensi Potensi (Primer + Sekunder)**, **Arketipe Utama**, **Gaya Belajar (VAK)**, dan **Fase Usia Anak** secara deterministik untuk menghasilkan rekomendasi pengembangan diri yang praktis dan bertahap:
+
+### 1. Pemetaan Dimensi ke Skill & Arah Profesi
+| Dimensi Dominan (Arketipe) | Skill Inti untuk Diasah | Contoh Arah Profesi & Karier |
+| :--- | :--- | :--- |
+| **Analitis & Logika** (*Sang Pemikir Analitis*) | *Problem solving*, berpikir komputasional, riset, analisis data & logika | Software / AI Engineer, Data Scientist, Dokter / Peneliti, Arsitek Sistem, Analis Keuangan |
+| **Kreativitas & Imajinasi** (*Sang Eksplorator Kreatif*) | Desain visual, *storytelling*, berpikir divergen, eksplorasi karya | UI/UX & Product Designer, Arsitek, Animator / Sutradara, Game Designer, Kreator Konten |
+| **Kepemimpinan & Aksi** (*Sang Penggerak Aktif*) | Pengambilan keputusan, manajemen proyek, negosiasi, kewirausahaan | Entrepreneur / Founder, Product / Project Manager, Diplomat / Pengacara, Pelatih / Atlet |
+| **Sosial & Empati** (*Sang Komunikator Hangat*) | Komunikasi persuasif, *public speaking*, kolaborasi, kecerdasan emosional | Psikolog / Konselor, Pendidik / Dosen, Tenaga Kesehatan, PR / Community Strategist, People Leader |
+| **Ketelitian & Struktur** (*Sang Perancang Teliti*) | Perencanaan sistematis, akurasi detail, manajemen kualitas, literasi finansial | Akuntan / Auditor, Insinyur Sipil / Elektro, Cybersecurity / QA Analyst, Apoteker, Perencana Kota |
+
+* **Profesi Hibrida (*Cross-Dimension Matching*):** Sistem menggabungkan dimensi #1 dan #2 untuk memunculkan profesi lintas-bidang (contoh: *Analitis + Kreativitas* → Product Designer / Game Developer / Arsitek; *Kepemimpinan + Sosial* → Social Entrepreneur / Educator Leader; *Analitis + Ketelitian* → Cybersecurity / Data Engineer).
+* **Skill Penyeimbang (*Balancing Skill*):** Mengambil 1–2 skill dari dimensi dengan skor terendah agar orang tua tetap menstimulasi area yang perlu diperkuat tanpa menekan anak.
+
+### 2. Penyesuaian Saran Mengasah Skill per Fase Usia
+* **Balita (2–5 thn):** Fokus bermain sensorik, eksplorasi motorik halus/kasar, bercerita, dan pembiasaan rasa ingin tahu (tanpa beban akademik).
+* **SD Awal (6–9 thn):** Eksperimen sederhana di rumah, proyek kreatif mini, permainan logika/strategi, dan pengenalan ekstrakurikuler dasar.
+* **SD Akhir (10–12 thn):** Proyek mandiri terstruktur, klub/komunitas minat, literasi digital/teknis dasar, dan latihan presentasi/kolaborasi.
+* **Remaja (13–17 thn):** Pembuatan portofolio mini, kursus/bootcamp terarah, *mentoring* profesi, serta pemetaan minat jurusan SMA/SMK hingga perguruan tinggi.
+* **Tantangan 30 Hari di Rumah (*30-Day Skill Challenge*):** 4 misi mingguan praktis (15–30 menit/sesi) yang disesuaikan dengan gaya belajar dominan anak (Visual, Auditori, atau Kinestetik).
+
+---
+
 ## 4. Tech Stack & Struktur Proyek (Siap Vercel & Shared Hosting)
 
 * **Framework:** Vite + React + TypeScript (menghasilkan static bundle di `dist/` — bisa langsung jalan di **Vercel** maupun di-upload ke `public_html/` **Shared Hosting cPanel** tanpa butuh VPS!).
@@ -103,14 +132,14 @@ Agar hasil selalu **konsisten** (input yang sama selalu menghasilkan laporan yan
 
 ## 5. Etika, Privasi & Disclaimer Wajib
 1. **Badge Privasi Transparan:** Menampilkan keterangan jelas di layar upload foto bahwa *"Foto anak diproses 100% di HP Anda, tidak diunggah dan tidak disimpan di server mana pun."*
-2. **Disclaimer Edukatif:** Dicantumkan di bagian bawah halaman hasil dan PDF bahwa *Peta Anakku adalah alat bantu pengenalan potensi & inspirasi stimulasi belajar anak, bukan diagnosis medis atau psikologis klinis.*
+2. **Disclaimer Edukatif & Arah Profesi:** Dicantumkan di bagian bawah halaman hasil dan PDF bahwa *Peta Anakku adalah alat bantu pengenalan potensi, inspirasi mengasah skill, dan eksplorasi arah profesi anak — bukan diagnosis medis/psikologis klinis maupun batasan kaku atas cita-cita anak, karena bakat terus berkembang seiring usia dan stimulasi.*
 3. **Tanpa Merek Terdaftar:** Tidak menggunakan nama atau istilah milik merek pihak ketiga (seperti STIFIn).
 
 ---
 
 ## 6. Rencana Implementasi (MVP Phase 1)
 1. Inisialisasi proyek `peta-anakku` (Vite + React + TypeScript + Tailwind).
-2. Buat modul `numerologyEngine.ts` (Tanggal Lahir, Nama Lengkap, Nama Panggilan, Harmony Score, Fase Usia) + `fusionEngine.ts` (5 Dimensi & Arketipe).
+2. Buat modul `numerologyEngine.ts` (Tanggal Lahir, Nama Lengkap, Nama Panggilan, Harmony Score, Fase Usia), `fusionEngine.ts` (5 Dimensi & Arketipe), dan `skillCareerEngine.ts` (Saran Mengasah Skill per usia, Tantangan 30 Hari, & Pemetaan Arah Profesi + Profesi Hibrida).
 3. Integrasikan `faceShapeAnalyzer.ts` berbasis MediaPipe Face Landmarker di browser HP (dengan panduan kamera + fallback manual).
 4. Bangun 5 layar mobile-first + SVG Radar Chart + Kartu Laporan siap download PNG/PDF.
 5. Uji responsivitas di viewport HP (`390×844`) dan verifikasi `npm run build`.

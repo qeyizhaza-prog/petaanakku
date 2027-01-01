@@ -170,6 +170,70 @@
       margin-right: 4px;
       margin-bottom: 4px;
     }
+    .pill-emerald {
+      background: rgba(16, 185, 129, 0.16);
+      color: #a7f3d0;
+      border-color: rgba(52, 211, 153, 0.4);
+    }
+    .pill-sky {
+      background: rgba(56, 189, 248, 0.16);
+      color: #bae6fd;
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .toc a {
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #cbd5e1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      transition: all 0.15s ease;
+    }
+    .toc a:hover {
+      color: #ffffff;
+      border-color: var(--accent);
+      background: var(--surface-soft);
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin: 10px 0 14px;
+    }
+    .sub-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+    }
+    .sub-card-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 5px;
+    }
+    .sub-card p {
+      font-size: 12.5px;
+      margin-bottom: 0;
+    }
+    .callout-info {
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      font-size: 13.5px;
+      color: #e0f2fe;
+    }
     code {
       background: rgba(15, 23, 42, 0.8);
       color: #7dd3fc;
@@ -187,12 +251,13 @@
 
     @media print {
       body { background: #ffffff; color: #0f172a; padding: 0; }
-      .btn-print { display: none; }
-      .hero, section { background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1; box-shadow: none; }
-      h1, h2, h3, li strong, .flow-title { color: #0f172a; }
-      p, li, td, .tagline, .flow-desc { color: #334155; }
+      .btn-print, .toc { display: none; }
+      .hero, section, .sub-card, .flow-step { background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1; box-shadow: none; }
+      h1, h2, h3, li strong, .flow-title, .sub-card-title { color: #0f172a; }
+      p, li, td, .tagline, .flow-desc, .sub-card p { color: #334155; }
       th { background: #f1f5f9; color: #0f172a; }
       .callout { background: #ecfdf5; color: #065f46; border-color: #10b981; }
+      .callout-info { background: #f0f9ff; color: #0c4a6e; border-color: #0284c7; }
     }
   </style>
 </head>
@@ -208,12 +273,22 @@
       <div class="meta-grid">
         <div class="meta-card"><strong>Identitas Brand</strong>Peta Anakku (10 Huruf • Master Number 11)</div>
         <div class="meta-card"><strong>Metode Analisa</strong>5 Pilar Fusion (Wajah, Sidik Jari, Tgl Lahir, Nama Lengkap &amp; Panggilan) + Observasi</div>
-        <div class="meta-card"><strong>Arsitektur</strong>100% Client-Side (Privasi Foto Anak Terjaga)</div>
-        <div class="meta-card"><strong>Target Hosting</strong>Vercel / Cloudflare Pages / Shared Hosting cPanel</div>
+        <div class="meta-card"><strong>Output Utama</strong>Radar 5 Dimensi, Saran Mengasah Skill &amp; Arah Profesi</div>
+        <div class="meta-card"><strong>Arsitektur &amp; Hosting</strong>100% Client-Side • Vercel / Cloudflare Pages / cPanel</div>
       </div>
     </header>
 
-    <section>
+    <nav class="toc" aria-label="Navigasi Bagian PRD">
+      <a href="#ringkasan">1. Ringkasan</a>
+      <a href="#alur">2. Alur Pengguna</a>
+      <a href="#mesin">3. Mesin Perhitungan</a>
+      <a href="#skill-profesi">3B. Skill &amp; Arah Profesi</a>
+      <a href="#tech-stack">4. Tech Stack</a>
+      <a href="#etika">5. Etika &amp; Privasi</a>
+      <a href="#implementasi">6. Rencana MVP</a>
+    </nav>
+
+    <section id="ringkasan">
       <h2>1. Ringkasan Produk &amp; Tujuan</h2>
       <p><strong>Peta Anakku</strong> adalah Web App berbasis browser HP yang membantu orang tua mengenali kecenderungan karakter, gaya belajar, dan potensi bakat anak secara cepat, visual, dan menyenangkan menggunakan pendekatan <strong>Multi-Method Fusion</strong>:</p>
       <ul>
@@ -229,13 +304,13 @@
       </div>
     </section>
 
-    <section>
+    <section id="alur">
       <h2>2. Alur Pengguna (Mobile-First User Flow)</h2>
       <div class="flow">
         <div class="flow-step">
           <div class="flow-num">1</div>
           <div class="flow-title">Beranda &amp; Privasi</div>
-          <div class="flow-desc">Penjelasan 4 pilar &amp; badge privasi foto lokal</div>
+          <div class="flow-desc">Penjelasan 5 pilar &amp; badge privasi foto lokal</div>
         </div>
         <div class="flow-step">
           <div class="flow-num">2</div>
@@ -254,8 +329,8 @@
         </div>
         <div class="flow-step">
           <div class="flow-num">5</div>
-          <div class="flow-title">Hasil &amp; Download</div>
-          <div class="flow-desc">Radar 5 dimensi, panduan &amp; kartu PNG/PDF</div>
+          <div class="flow-title">Hasil, Skill &amp; Profesi</div>
+          <div class="flow-desc">Radar 5 dimensi, saran skill, arah profesi &amp; PNG/PDF</div>
         </div>
       </div>
 
@@ -272,11 +347,11 @@
           </ul>
         </li>
         <li><strong>Kalibrasi Cepat Orang Tua:</strong> 6 pertanyaan ringan bergambar untuk menentukan gaya belajar dominan (Visual, Auditori, Kinestetik) agar rekomendasi pola asuh sangat relevan.</li>
-        <li><strong>Halaman Hasil &amp; Kartu Laporan:</strong> Menampilkan Arketipe Utama &amp; Pendukung, <strong>Grafik Radar 5 Dimensi</strong>, rincian 4 pilar + Harmony Score, panduan praktis sesuai usia, serta tombol <strong>Download Kartu Profil (PNG) &amp; Laporan Lengkap (PDF)</strong>.</li>
+        <li><strong>Halaman Hasil &amp; Kartu Laporan:</strong> Menampilkan Arketipe Utama &amp; Pendukung, <strong>Grafik Radar 5 Dimensi</strong>, rincian 5 pilar + Harmony Score, panduan praktis sesuai usia, <strong>Saran Mengasah Skill (termasuk Tantangan 30 Hari di Rumah) &amp; Eksplorasi Arah Profesi</strong>, serta tombol <strong>Download Kartu Profil (PNG) &amp; Laporan Lengkap (PDF)</strong>.</li>
       </ol>
     </section>
 
-    <section>
+    <section id="mesin">
       <h2>3. Mesin Perhitungan (Deterministic Scoring Engine)</h2>
       <p>Hasil analisa bersifat <strong>deterministik</strong> (input data yang sama selalu menghasilkan laporan yang sama, bukan acak) dan dipetakan ke <strong>5 Dimensi Potensi Utama</strong>: <em>Analitis &amp; Logika</em>, <em>Kreativitas &amp; Imajinasi</em>, <em>Kepemimpinan &amp; Aksi</em>, <em>Sosial &amp; Empati</em>, serta <em>Ketelitian &amp; Struktur</em>.</p>
       <table>
@@ -322,7 +397,89 @@
       </table>
     </section>
 
-    <section>
+    <section id="skill-profesi">
+      <h2>3B. Fitur Saran Mengasah Skill &amp; Arah Profesi (Skill &amp; Career Engine)</h2>
+      <p>Modul <code>skillCareerEngine.ts</code> mengolah <strong>Top 2 Dimensi Potensi (Primer + Sekunder)</strong>, <strong>Arketipe Utama</strong>, <strong>Gaya Belajar (VAK)</strong>, dan <strong>Fase Usia Anak</strong> secara deterministik untuk menghasilkan peta pengembangan skill dan eksplorasi arah profesi yang praktis.</p>
+
+      <h3>1. Pemetaan Dimensi ke Skill Inti &amp; Arah Profesi</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Dimensi Dominan (Arketipe)</th>
+            <th>Skill Inti untuk Diasah</th>
+            <th>Contoh Arah Profesi &amp; Karier</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Analitis &amp; Logika</strong><br /><em>Sang Pemikir Analitis</em></td>
+            <td><em>Problem solving</em>, berpikir komputasional, riset, analisis data &amp; logika</td>
+            <td>Software / AI Engineer, Data Scientist, Dokter / Peneliti, Arsitek Sistem, Analis Keuangan</td>
+          </tr>
+          <tr>
+            <td><strong>Kreativitas &amp; Imajinasi</strong><br /><em>Sang Eksplorator Kreatif</em></td>
+            <td>Desain visual, <em>storytelling</em>, berpikir divergen, eksplorasi karya</td>
+            <td>UI/UX &amp; Product Designer, Arsitek, Animator / Sutradara, Game Designer, Kreator Konten</td>
+          </tr>
+          <tr>
+            <td><strong>Kepemimpinan &amp; Aksi</strong><br /><em>Sang Penggerak Aktif</em></td>
+            <td>Pengambilan keputusan, manajemen proyek, negosiasi, kewirausahaan</td>
+            <td>Entrepreneur / Founder, Product / Project Manager, Diplomat / Pengacara, Pelatih / Atlet</td>
+          </tr>
+          <tr>
+            <td><strong>Sosial &amp; Empati</strong><br /><em>Sang Komunikator Hangat</em></td>
+            <td>Komunikasi persuasif, <em>public speaking</em>, kolaborasi, kecerdasan emosional</td>
+            <td>Psikolog / Konselor, Pendidik / Dosen, Tenaga Kesehatan, PR / Community Strategist, People Leader</td>
+          </tr>
+          <tr>
+            <td><strong>Ketelitian &amp; Struktur</strong><br /><em>Sang Perancang Teliti</em></td>
+            <td>Perencanaan sistematis, akurasi detail, manajemen kualitas, literasi finansial</td>
+            <td>Akuntan / Auditor, Insinyur Sipil / Elektro, Cybersecurity / QA Analyst, Apoteker, Perencana Kota</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>2. Profesi Hibrida &amp; Skill Penyeimbang</h3>
+      <div class="card-grid">
+        <div class="sub-card">
+          <div class="sub-card-title">Profesi Hibrida (Cross-Dimension)</div>
+          <p>Menggabungkan <strong>2 dimensi terkuat</strong> anak untuk memunculkan profesi lintas-bidang lengkap dengan alasan <em>"Kenapa cocok?"</em>:<br />
+          <span class="pill pill-sky">Analitis + Kreativitas → Product/Game Designer</span>
+          <span class="pill pill-sky">Kepemimpinan + Sosial → Social Entrepreneur</span>
+          <span class="pill pill-sky">Analitis + Ketelitian → Cybersecurity / Data Engineer</span></p>
+        </div>
+        <div class="sub-card">
+          <div class="sub-card-title">Skill Penyeimbang (Balancing Skill)</div>
+          <p>Mengambil <strong>1–2 skill pendukung</strong> dari dimensi dengan skor terendah agar orang tua tetap menstimulasi area yang perlu diperkuat secara lembut dan menyenangkan tanpa paksaan.</p>
+        </div>
+      </div>
+
+      <h3>3. Peta Mengasah Skill Bertahap per Fase Usia</h3>
+      <div class="card-grid">
+        <div class="sub-card">
+          <div class="sub-card-title">Balita (2–5 thn)</div>
+          <p>Bermain sensorik, motorik halus &amp; kasar, bercerita bergambar, dan menumbuhkan rasa ingin tahu tanpa beban akademik.</p>
+        </div>
+        <div class="sub-card">
+          <div class="sub-card-title">SD Awal (6–9 thn)</div>
+          <p>Eksperimen sederhana di rumah, proyek kreatif mini, permainan logika/strategi, serta pengenalan ekstrakurikuler dasar.</p>
+        </div>
+        <div class="sub-card">
+          <div class="sub-card-title">SD Akhir (10–12 thn)</div>
+          <p>Proyek mandiri terstruktur, klub/komunitas minat, literasi digital/teknis dasar, dan latihan presentasi/kolaborasi tim.</p>
+        </div>
+        <div class="sub-card">
+          <div class="sub-card-title">Remaja (13–17 thn)</div>
+          <p>Pembuatan portofolio mini, kursus/bootcamp terarah, <em>mentoring</em> profesi, serta pemetaan minat jurusan SMA/SMK hingga kuliah.</p>
+        </div>
+      </div>
+
+      <div class="callout-info">
+        <strong>Tantangan 30 Hari di Rumah (<em>30-Day Skill Challenge</em>):</strong> 4 misi mingguan praktis (15–30 menit/sesi) yang diselaraskan dengan gaya belajar dominan anak — <span class="pill pill-emerald">Visual</span> <span class="pill pill-emerald">Auditori</span> <span class="pill pill-emerald">Kinestetik</span> — dan otomatis tercetak dalam Laporan PDF.
+      </div>
+    </section>
+
+    <section id="tech-stack">
       <h2>4. Tech Stack &amp; Kesiapan Hosting</h2>
       <ul>
         <li><strong>Framework:</strong> <code>Vite + React + TypeScript</code> — menghasilkan static bundle (<code>dist/</code>) yang langsung bisa di-deploy ke <strong>Vercel</strong>, <strong>Cloudflare Pages</strong>, maupun <strong>Shared Hosting (cPanel <code>public_html</code>)</strong> tanpa perlu VPS.</li>
@@ -333,20 +490,20 @@
       </ul>
     </section>
 
-    <section>
+    <section id="etika">
       <h2>5. Etika, Privasi &amp; Disclaimer Wajib</h2>
       <ul>
         <li><strong>Badge Privasi Transparan:</strong> <em>"Foto anak diproses 100% di HP Anda, tidak diunggah dan tidak disimpan di server mana pun."</em></li>
-        <li><strong>Disclaimer Edukatif:</strong> Ditampilkan di bagian bawah hasil &amp; PDF bahwa <em>Peta Anakku adalah alat bantu pengenalan potensi &amp; inspirasi stimulasi belajar anak, bukan diagnosis medis atau psikologis klinis.</em></li>
+        <li><strong>Disclaimer Edukatif &amp; Arah Profesi:</strong> Ditampilkan di bagian bawah hasil &amp; PDF bahwa <em>Peta Anakku adalah alat bantu pengenalan potensi, inspirasi mengasah skill, dan eksplorasi arah profesi anak — bukan diagnosis medis/psikologis klinis maupun batasan kaku atas cita-cita anak, karena bakat terus berkembang seiring usia dan stimulasi.</em></li>
         <li><strong>Bebas Merek Pihak Ketiga:</strong> Tidak menggunakan istilah/merek terdaftar pihak lain.</li>
       </ul>
     </section>
 
-    <section>
+    <section id="implementasi">
       <h2>6. Rencana Implementasi (MVP Phase 1)</h2>
       <ol>
         <li>Inisialisasi proyek <code>peta-anakku</code> (Vite + React + TypeScript + Tailwind CSS).</li>
-        <li>Implementasi <code>numerologyEngine.ts</code> (Tanggal Lahir, Nama Lengkap, Nama Panggilan, Harmony Score, Tahap Usia) &amp; <code>fusionEngine.ts</code> (5 Dimensi &amp; Arketipe).</li>
+        <li>Implementasi <code>numerologyEngine.ts</code> (Tanggal Lahir, Nama Lengkap, Nama Panggilan, Harmony Score, Tahap Usia), <code>fusionEngine.ts</code> (5 Dimensi &amp; Arketipe), dan <code>skillCareerEngine.ts</code> (Saran Mengasah Skill per usia, Tantangan 30 Hari, &amp; Pemetaan Arah Profesi + Profesi Hibrida).</li>
         <li>Integrasi <code>faceShapeAnalyzer.ts</code> berbasis MediaPipe Face Landmarker di browser HP + fallback pilih manual.</li>
         <li>Pembuatan 5 layar mobile-first, SVG Radar Chart, serta fitur Download Kartu Profil (PNG) &amp; Laporan (PDF).</li>
         <li>Pengujian tampilan mobile (<code>390×844</code>) dan verifikasi build produksi (<code>npm run build</code>).</li>

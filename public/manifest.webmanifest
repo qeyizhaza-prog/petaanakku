@@ -1,0 +1,9 @@
+{
+  "name": "Peta Anakku",
+  "short_name": "Peta Anakku",
+  "description": "Kenali karakter, gaya belajar, saran mengasah skill, dan arah profesi anak di HP, Tablet, maupun Laptop.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f5f6fb",
+  "theme_color": "#09090b"
+}
